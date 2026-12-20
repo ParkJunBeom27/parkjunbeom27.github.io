@@ -91,18 +91,13 @@
     #about {
       scroll-margin-top: 44px;
       box-sizing: border-box;
-      min-height: calc(100vh - 44px);
-      min-height: calc(100svh - 44px);
-      display: grid;
-      align-content: center;
-      padding: clamp(56px, 7vw, 88px) 22px;
+      padding: clamp(48px, 5vw, 76px) clamp(16px, 3vw, 48px);
       background: #f5f5f7;
       color: #1d1d1f;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Nav Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
     .about-inner {
-      width: min(100%, 1160px);
-      min-width: 0;
+      width: min(100%, 1400px);
       margin-inline: auto;
     }
     #about :is(h2, h3, h4, p) { margin: 0; }
@@ -117,13 +112,13 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: clamp(20px, 2.4vw, 36px);
-      margin-top: clamp(32px, 4.5vw, 64px);
+      margin-top: clamp(28px, 3.2vw, 48px);
     }
     .about-card {
-      padding: clamp(28px, 3.55vw, 48px);
+      padding: clamp(22px, 3.4vw, 48px);
       border-radius: clamp(20px, 2vw, 26px);
       background: #fff;
-      box-shadow: 0 2px 12px rgb(0 0 0 / 3%);
+      box-shadow: 0 2px 5px rgb(0 0 0 / 3%), 0 9px 28px rgb(0 0 0 / 6%);
     }
     #about .about-card h3 {
       display: flex;
@@ -137,11 +132,21 @@
       letter-spacing: .12em;
     }
     .about-card svg { flex: none; width: 21px; height: 21px; }
-    .education > div {
-      border-left: 2px solid #e1e5ea;
-      padding-left: clamp(16px, 1.6vw, 24px);
+    .school {
+      display: grid;
+      grid-template-columns: clamp(48px, 5.5vw, 76px) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(14px, 1.7vw, 26px);
     }
-    .education > div + div { margin-top: 28px; }
+    .school + .school { margin-top: clamp(26px, 2.5vw, 36px); }
+    .school-mark { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; }
+    .school-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    /* The Inha file includes a white margin around the seal. */
+    .school-mark .inha { transform: scale(1.36); }
+    @media (max-width: 480px) {
+      .school { align-items: start; }
+      .school-mark { margin-top: 3px; }
+    }
     .education .dates {
       color: #0066c5;
       font-size: .9375rem;
@@ -162,12 +167,13 @@
       text-wrap: pretty;
     }
     .philosophy .question {
-      font-size: clamp(1.625rem, 2.45vw, 2.125rem);
+      font-size: clamp(1.625rem, 2.55vw, 2.375rem);
       font-weight: 680;
       line-height: 1.15;
       letter-spacing: -.035em;
       text-wrap: balance;
     }
+    .philosophy .question span { color: #0066cf; white-space: nowrap; }
     #about .philosophy p + p {
       margin-top: 1em;
       color: #515156;
@@ -339,17 +345,25 @@
               </svg>
               Education
             </h3>
-            <div>
-              <p class="dates"><time datetime="2025-03">Mar 2025</time> – Present</p>
-              <h4>Yonsei University</h4>
-              <p>M.S. Candidate in Integrated Technology</p>
-              <p>Seamless Trans-X Lab</p>
+            <div class="school">
+              <!-- https://www.yonsei.ac.kr/sc/336/subview.do -->
+              <span class="school-mark"><img src="./yonsei-symbol.png" alt="" width="173" height="173"></span>
+              <div>
+                <p class="dates"><time datetime="2025-03">Mar 2025</time> – Present</p>
+                <h4>Yonsei University</h4>
+                <p>M.S. Candidate in Integrated Technology</p>
+                <p>Seamless Trans-X Lab</p>
+              </div>
             </div>
-            <div>
-              <p class="dates"><time datetime="2019-03">Mar 2019</time> – <time datetime="2025-02">Feb 2025</time></p>
-              <h4>Inha University</h4>
-              <p>B.S. in Mechanical Engineering</p>
-              <p>Minor in Future Automotive Engineering</p>
+            <div class="school">
+              <!-- Inha University, https://commons.wikimedia.org/wiki/File:InhaUniversity_Emblem.jpg -->
+              <span class="school-mark"><img class="inha" src="./inha-emblem.jpg" alt="" width="390" height="420"></span>
+              <div>
+                <p class="dates"><time datetime="2019-03">Mar 2019</time> – <time datetime="2025-02">Feb 2025</time></p>
+                <h4>Inha University</h4>
+                <p>B.S. in Mechanical Engineering</p>
+                <p>Minor in Future Automotive Engineering</p>
+              </div>
             </div>
           </section>
           <section class="about-card philosophy" aria-labelledby="philosophy-heading">
@@ -360,7 +374,7 @@
               </svg>
               Research Philosophy
             </h3>
-            <p class="question">How can a car plan safely when its predictions are wrong?</p>
+            <p class="question">How can a car <span>plan safely</span> when its predictions are wrong?</p>
             <p>A useful prediction helps a car decide whether to turn or wait at an intersection.</p>
             <p>My goal is to build planners that consider several possible futures and keep a safe option open.</p>
           </section>
