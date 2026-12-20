@@ -53,7 +53,7 @@
       box-sizing: border-box;
       min-height: 100vh;
       min-height: 100svh;
-      padding: calc(44px + clamp(60px, 13vh, 160px)) 20px 0;
+      padding: calc(44px + clamp(48px, 8vh, 108px)) 20px clamp(52px, 7vw, 96px);
       text-align: center;
       color: #1d1d1f;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Nav Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -155,94 +155,32 @@
     }
     .films {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
-      margin-top: clamp(36px, 4.3vw, 56px);
+      gap: clamp(36px, 5vw, 64px);
+      width: min(100%, 1280px);
+      margin: clamp(32px, 4vw, 56px) auto 0;
+      text-align: left;
     }
-    .film {
-      color: inherit;
-      text-decoration: none;
-      border-radius: 18px;
-    }
-    .film:focus-visible { outline: 2px solid #0071e3; outline-offset: 7px; }
-    .film-cover {
-      position: relative;
+    .film { margin: 0; min-width: 0; }
+    .film video {
       display: block;
-      overflow: hidden;
-      aspect-ratio: 16 / 9;
-      background: #242429;
-      border-radius: 18px;
-    }
-    .film-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .film-cover::before {
-      position: absolute;
-      content: "";
-      inset: 0;
-      background: linear-gradient(transparent 64%, rgb(0 0 0 / 36%));
-    }
-    .film-cover svg, .film-cover time {
-      position: absolute;
-      bottom: 15px;
-      color: #fff;
-    }
-    .film-cover svg {
-      left: 16px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #fff;
-      fill: #1d1d1f;
-    }
-    .film:hover svg { background: #e8f1ff; fill: #0066cc; }
-    .film-cover time {
-      right: 16px;
-      font-size: .875rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      text-shadow: 0 1px 4px #000;
-    }
-    .film strong, .film small { display: block; }
-    .film strong { margin: 15px 0 5px; font-size: 1.25rem; letter-spacing: -.025em; font-weight: 600; }
-    .film small { font-size: .9375rem; line-height: 1.4; color: #626268; }
-    #film-player {
-      width: min(1100px, 94vw);
-      max-width: none;
-      border: 0;
-      border-radius: 18px;
-      padding: 0;
-      color: #fff;
+      width: 100%;
+      height: auto;
       background: #161617;
+      border-radius: clamp(12px, 1.6vw, 22px);
     }
-    #film-player::backdrop { background: rgb(0 0 0 / 72%); }
-    #film-player .player-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px 12px 20px;
-      gap: 16px;
-    }
-    #film-player h3 { font-size: 1.125rem; font-weight: 600; }
-    #film-player button {
-      flex: 0 0 36px;
-      height: 36px;
-      background: #38383a;
-      color: #fff;
-      border: 0;
-      border-radius: 50%;
-      font-size: 24px;
-      cursor: pointer;
-    }
-    #film-player video { width: 100%; max-height: 66dvh; display: block; background: #000; }
-    #film-player .player-note { padding: 16px 20px 20px; color: #e2e2e6; line-height: 1.45; }
-    #film-player a { color: #9ccaff; }
-    html:has(#film-player[open]) { overflow: hidden; }
+    .film video:focus-visible { outline: 2px solid #0071e3; outline-offset: 4px; }
+    .film figcaption { margin-top: 15px; }
+    .film strong, .film small { display: block; }
+    .film strong { font-size: 1.25rem; letter-spacing: -.025em; font-weight: 600; }
+    .film small { margin-top: 5px; font-size: .9375rem; line-height: 1.4; color: #626268; }
+    .film a { color: inherit; text-underline-offset: .16em; }
+    .film a:hover { color: #0066cc; }
     @media (max-width: 780px) {
       .about-columns { grid-template-columns: 1fr; gap: 36px; }
     }
     @media (max-width: 640px) {
-      .films { grid-template-columns: 1fr; gap: 30px; }
-      .film strong { font-size: 1.125rem; margin-top: 12px; }
-      .film-cover svg { height: 38px; width: 38px; }
+      .film figcaption { margin-top: 12px; }
+      .film strong { font-size: 1.125rem; }
     }
     @supports (background-clip: text) or (-webkit-background-clip: text) {
       .intro .accent {
@@ -316,6 +254,25 @@
         <span class="context">in Dynamic Traffic</span>
       </h1>
       <p class="description">Researching multi-agent trajectory prediction, VLA-based planning evaluation, and vehicle motion control for autonomous driving.</p>
+      <div class="films" role="group" aria-label="Driving and research videos">
+        <figure class="film">
+          <video src="./aim-race.mp4?v=43" poster="./aim-race.jpg" width="1280" height="720"
+                 autoplay muted loop playsinline controls preload="metadata" aria-labelledby="race-caption"></video>
+          <figcaption id="race-caption">
+            <strong>Autonomous racing in the rain</strong>
+            <small>A.I.M · 2024 Autonomous Driving Competition · <a href="https://www.youtube.com/watch?v=O4rKc23REUk" target="_blank" rel="noopener noreferrer">Channel i ↗</a></small>
+          </figcaption>
+        </figure>
+        <figure class="film">
+          <video src="./intersection-comparison.mp4" poster="./intersection-preview.jpg?v=2" width="1448" height="404"
+                 autoplay muted loop playsinline controls preload="metadata" aria-labelledby="planning-caption" aria-describedby="planning-detail"></video>
+          <figcaption id="planning-caption">
+            <strong>When is it safe to turn?</strong>
+            <small>Planning evaluation · Bench2Drive in CARLA</small>
+          </figcaption>
+          <p id="planning-detail" hidden>In this simulation, the original planner (left) makes contact with another car. The revised planner (right) brakes, waits for cross traffic, then completes the turn.</p>
+        </figure>
+      </div>
     </section>
     <section id="about" aria-labelledby="about-heading">
       <div class="about-inner">
@@ -340,69 +297,10 @@
             </div>
           </div>
         </div>
-        <div class="films" role="group" aria-label="Driving and research videos">
-          <a class="film" href="./aim-race.mp4" aria-haspopup="dialog" aria-label="Play A.I.M race highlights">
-            <span class="film-cover">
-              <img src="./aim-race.jpg" width="1088" height="612" loading="lazy" alt="Inha University’s blue and white No. 08 race car on the wet track">
-              <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M17 13.7Q17 12.5 18.3 13.2L32 21.2Q33.3 22 32 22.8L18.3 30.8Q17 31.5 17 30.3Z"/></svg>
-              <time datetime="PT30S">0:30</time>
-            </span>
-            <strong>Autonomous racing in the rain</strong>
-            <small>A.I.M · 2024 Autonomous Driving Competition</small>
-          </a>
-          <a class="film" href="./intersection-comparison.mp4" aria-haspopup="dialog" aria-label="Play the intersection planning comparison">
-            <span class="film-cover">
-              <img src="./intersection-preview.jpg" width="718" height="404" loading="lazy" alt="Simulated cross traffic at a signalized intersection">
-              <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M17 13.7Q17 12.5 18.3 13.2L32 21.2Q33.3 22 32 22.8L18.3 30.8Q17 31.5 17 30.3Z"/></svg>
-              <time datetime="PT16.8S">0:17</time>
-            </span>
-            <strong>When is it safe to turn?</strong>
-            <small>Planning evaluation · Bench2Drive in CARLA</small>
-          </a>
-        </div>
-        <dialog id="film-player" aria-labelledby="film-title">
-          <div class="player-bar">
-            <h3 id="film-title"></h3>
-            <button type="button" aria-label="Close video" autofocus>×</button>
-          </div>
-          <video playsinline controls preload="none"></video>
-          <p class="player-note">Inha University’s No. 08 on track. Highlights from the <a href="https://www.youtube.com/watch?v=O4rKc23REUk&amp;t=9227s" target="_blank" rel="noopener noreferrer">original Channel i broadcast ↗</a>.</p>
-          <p class="player-note">In this simulation, the original planner (left) makes contact with another car. The revised planner (right) brakes, waits for cross traffic, then completes the turn.</p>
-        </dialog>
       </div>
     </section>
   </main>
   <div id="cursor-glow" aria-hidden="true"></div>
-  <script>
-    (() => {
-      const player = document.getElementById('film-player');
-      if (!player.showModal) return;
-      const video = player.querySelector('video');
-      const notes = player.querySelectorAll('.player-note');
-      document.querySelectorAll('#about .film').forEach((link, index) => {
-        link.addEventListener('click', event => {
-          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-          event.preventDefault();
-          const title = link.querySelector('strong').textContent;
-          player.querySelector('h3').textContent = title;
-          video.setAttribute('aria-label', title);
-          notes.forEach((note, i) => { note.hidden = i !== index; });
-          video.src = link.href;
-          player.showModal();
-          video.play().catch(() => {});
-        });
-      });
-      player.querySelector('button').addEventListener('click', () => player.close());
-      player.addEventListener('click', event => {
-        if (event.target === player) player.close();
-      });
-      player.addEventListener('close', () => {
-        video.pause();
-        video.removeAttribute('src');
-        video.load();
-      });
-    })();
-  </script>
   <script>
     (() => {
       const enabled = matchMedia('screen and (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
