@@ -251,6 +251,7 @@
     }
   </style>
   <link rel="stylesheet" href="./work/gallery.css">
+  <link rel="stylesheet" href="./awards/awards.css">
   <script src="./work/gallery.js" defer></script>
 </head>
 <body>
@@ -261,7 +262,7 @@
       <a href="#research">Research</a>
       <a href="#projects">Projects</a>
       <span>Publications</span>
-      <span>Awards</span>
+      <a href="#awards">Awards</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -422,6 +423,77 @@
       <div class="work-controls" hidden>
         <button type="button" aria-label="Scroll projects left" aria-controls="projects-items" disabled><svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path d="m12.5 4.5-5.5 5.5 5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" aria-label="Scroll projects right" aria-controls="projects-items"><svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path d="m7.5 4.5 5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </section>
+
+    <section id="awards" aria-labelledby="awards-title">
+      <div class="awards-inner">
+        <h2 id="awards-title">Awards. <span>Honors and recognition.</span></h2>
+        <div class="award-highlights">
+          <a class="award-feature" href="https://marketin.edaily.co.kr/News/ReadE?newsId=04582166639055872" target="_blank" rel="noopener noreferrer" title="Read the EDaily article (in Korean)">
+            <img src="./awards/aim-grand-prize.png" alt="A.I.M team members holding the trophy beside their autonomous race car" width="600" height="337" loading="lazy">
+            <div class="award-caption">
+              <p class="award-label">2024 · A.I.M · Grand Prize</p>
+              <h3>Prime Minister’s Award</h3>
+              <p>University Autonomous Driving Competition</p>
+              <span class="award-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
+              </span>
+            </div>
+          </a>
+          <a class="award-feature" href="https://fvt.inha.ac.kr/fvt/boardview/5/263#:~:text=2024%20%EB%8C%80%ED%95%99%EC%83%9D%20%EC%B0%BD%EC%9E%91%20%EB%AA%A8%EB%B9%8C%EB%A6%AC%ED%8B%B0%20%EA%B2%BD%EC%A7%84%EB%8C%80%ED%9A%8C%20Virtual%20%EB%B6%80%EB%AC%B8%20%EC%9A%B0%EC%8A%B9" target="_blank" rel="noopener noreferrer" title="View the team’s results at Inha University (in Korean)">
+            <img src="./awards/aim-virtual-division.png" alt="A.I.M receiving the Special Award on stage at the Student Creative Mobility Competition" width="600" height="450" loading="lazy">
+            <div class="award-caption">
+              <p class="award-label">2024 · A.I.M · Special Award</p>
+              <h3>1st Place, Virtual Division</h3>
+              <p>Student Creative Mobility Competition</p>
+              <span class="award-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+        <ul class="award-list" aria-label="Other awards and competition results" role="list">
+          <li>
+            <time datetime="2024-06-28">Jun 2024</time>
+            <strong>Silver Award</strong>
+            <span>Convergence Project Showcase · Spring</span>
+            <span>Inha University</span>
+          </li>
+          <li>
+            <time datetime="2023-12-22">Dec 2023</time>
+            <strong>Gold Award</strong>
+            <span>Convergence Project Showcase · Fall</span>
+            <span>Inha University</span>
+          </li>
+          <li>
+            <time datetime="2023-11-23">Nov 2023</time>
+            <strong>Excellence Award</strong>
+            <span>External Competition Support Program</span>
+            <span>Inha University · LINC 3.0</span>
+          </li>
+          <li>
+            <time datetime="2023-10">Oct 2023</time>
+            <strong>7th Place</strong>
+            <span>Student Creative Mobility Competition</span>
+            <span>Korea Transportation Safety Authority</span>
+            <a href="https://www.youtube.com/watch?v=g-u4luKR8nU" target="_blank" rel="noopener noreferrer" aria-label="Watch the 2023 competition on YouTube">
+              Video <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+            </a>
+          </li>
+          <li>
+            <time datetime="2023-06-23">Jun 2023</time>
+            <strong>Gold Award</strong>
+            <span>Convergence Project Showcase · Spring</span>
+            <span>Inha University</span>
+          </li>
+          <li>
+            <time datetime="2023-06-08">Jun 2023</time>
+            <strong>Challenge Award</strong>
+            <span>Autonomous Driving Simulation Challenge</span>
+            <span>2nd International University Students Autonomous EV Driving Competition</span>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
