@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Junbeom Park</title>
   <style>
+    @font-face {
+      font-family: "Nav Inter";
+      src: url("./inter-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+      size-adjust: 98.8%;
+    }
     body { max-width: 48rem; margin: 10vh auto; padding: 0 1.5rem; font-family: system-ui, sans-serif; }
     header {
       position: fixed;
@@ -25,7 +32,9 @@
       height: 44px;
       margin: auto;
       padding: 0 22px;
-      font: 400 12px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font: 400 12px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Nav Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-kerning: normal;
+      letter-spacing: -.01em;
       white-space: nowrap;
     }
     nav strong { font-size: 15px; font-weight: 600; letter-spacing: -.035em; }
