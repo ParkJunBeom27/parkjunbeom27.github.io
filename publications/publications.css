@@ -1,4 +1,4 @@
-#publications {
+:is(#publications, #intellectual-property) {
   --block-space: clamp(52px, 6vw, 88px);
   --row-gap: clamp(22px, 2vw, 30px);
   scroll-margin-top: 44px;
@@ -7,10 +7,11 @@
   color: #1d1d1f;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Nav Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
-#publications + #awards { padding-top: clamp(52px, 6vw, 88px); scroll-margin-top: 44px; }
+#intellectual-property { padding-top: 0; scroll-margin-top: 80px; }
+#intellectual-property + #awards { padding-top: clamp(52px, 6vw, 88px); scroll-margin-top: 44px; }
 .pub-inner { max-width: 1400px; margin: auto; }
-#publications :is(h2, h3, h4, p, ul) { margin: 0; }
-#publications h2 {
+:is(#publications, #intellectual-property) :is(h2, h3, h4, p, ul) { margin: 0; }
+:is(#publications, #intellectual-property) h2 {
   margin-bottom: clamp(26px, 3vw, 44px);
   font-size: clamp(1.875rem, 2.55vw, 2.5rem);
   font-weight: 725;
@@ -57,6 +58,20 @@
   letter-spacing: -.01em;
   line-height: 1.5;
   margin-top: 3px;
+}
+.ip-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 0;
+  margin-top: 9px;
+}
+.ip-meta strong { color: #1d1d1f; font-weight: 650; }
+.ip-number, .ip-meta time { white-space: nowrap; }
+.ip-meta > * + *::before { content: "·"; margin-inline: .6em; }
+@media (max-width: 900px) {
+  .ip-meta { flex-wrap: wrap; }
+  .ip-meta > span { flex-basis: 100%; order: 1; }
+  .ip-meta > span::before { content: none; }
 }
 @media (max-width: 640px) {
   .pub-year { grid-template-columns: minmax(0, 1fr); gap: 0; }
