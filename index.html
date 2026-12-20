@@ -97,6 +97,16 @@
     @media (forced-colors: active) {
       .intro .accent { background: none; color: CanvasText; }
     }
+    #trajectory {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+    @media print, (prefers-reduced-motion: reduce), (forced-colors: active) {
+      #trajectory { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -127,5 +137,7 @@
     </h1>
     <p class="description">Researching multi-agent trajectory prediction, VLA-based planning evaluation, and vehicle motion control for autonomous driving.</p>
   </main>
+  <canvas id="trajectory" aria-hidden="true"></canvas>
+  <script src="./trajectory.js"></script>
 </body>
 </html>
