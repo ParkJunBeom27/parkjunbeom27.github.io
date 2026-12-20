@@ -154,13 +154,15 @@
       text-wrap: pretty;
     }
     .films {
-      display: grid;
-      gap: clamp(36px, 5vw, 64px);
-      width: min(100%, 1280px);
+      display: flex;
+      gap: clamp(16px, 1.35vw, 32px);
+      width: min(100%, 94vw);
       margin: clamp(32px, 4vw, 56px) auto 0;
       text-align: left;
     }
-    .film { margin: 0; min-width: 0; }
+    /* Share the row in proportion to the video widths at equal height. */
+    .film { margin: 0; min-width: 0; flex: calc(1280 / 720) 1 0%; }
+    .film + .film { flex-grow: calc(1448 / 404); }
     .film video {
       display: block;
       width: 100%;
@@ -179,6 +181,7 @@
       .about-columns { grid-template-columns: 1fr; gap: 36px; }
     }
     @media (max-width: 640px) {
+      .films { display: grid; grid-template-columns: 100%; gap: 32px; }
       .film figcaption { margin-top: 12px; }
       .film strong { font-size: 1.125rem; }
     }
