@@ -40,6 +40,35 @@
     nav strong { font-size: 15px; font-weight: 600; letter-spacing: -.035em; }
     nav svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     @media (max-height: 550px) { body { margin-top: 56px; } }
+    .intro {
+      padding-top: 44px;
+      text-align: center;
+      color: #1d1d1f;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Nav Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      text-wrap: balance;
+    }
+    .intro h1 {
+      margin: 0;
+      font-size: clamp(2rem, 11.5vw, 4.5rem);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -.045em;
+    }
+    .intro .focus {
+      margin: 16px 0 0;
+      font-size: clamp(1.25rem, 3.6vw, 1.75rem);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -.025em;
+    }
+    .intro .affiliation {
+      margin: 10px 0 0;
+      color: #6e6e73;
+      font-size: clamp(1rem, 2.5vw, 1.1875rem);
+      font-weight: 400;
+      line-height: 1.35;
+      letter-spacing: -.012em;
+    }
   </style>
 </head>
 <body>
@@ -65,9 +94,10 @@
       </svg>
     </nav>
   </header>
-  <main>
+  <main class="intro">
     <h1>Junbeom Park</h1>
-    <p>Autonomous Driving · Prediction &amp; Planning</p>
+    <p class="focus">Prediction &amp; Planning for Autonomous Driving</p>
+    <p class="affiliation">M.S. Candidate at Yonsei University</p>
   </main>
 </body>
 </html>
