@@ -66,6 +66,15 @@
       width: fit-content;
       margin-inline: auto;
     }
+    .intro .description {
+      max-width: 43rem;
+      margin: clamp(20px, 2.5vw, 28px) auto 0;
+      color: #6e6e73;
+      font-size: clamp(1rem, 1.8vw, 1.25rem);
+      line-height: 1.5;
+      letter-spacing: -.012em;
+      text-wrap: balance;
+    }
     @supports (background-clip: text) or (-webkit-background-clip: text) {
       .intro .focus {
         background-image: linear-gradient(105deg, #0073e6, #008a9c 53%, #008647);
@@ -77,8 +86,8 @@
       }
     }
     @media (max-width: 640px) {
-      .intro h1 { font-size: 14.8vw; }
-      .intro .focus { max-width: 5.7em; }
+      .intro h1 { font-size: 14vw; }
+      .intro .focus { max-width: 6.1em; text-wrap: balance; }
       .intro .context {
         margin-top: 14px;
         font-size: 6.5vw;
@@ -114,9 +123,10 @@
   <main class="intro">
     <p class="affiliation">M.S. Candidate · Yonsei University</p>
     <h1>
-      <span class="focus">Prediction &amp;&nbsp;Planning</span>
-      <span class="context">for Autonomous Driving</span>
+      <span class="focus">Enabling Safe Motion</span>
+      <span class="context">in Dynamic Traffic</span>
     </h1>
+    <p class="description">Researching multi-agent trajectory prediction, VLA-based planning evaluation, and vehicle motion control for autonomous driving.</p>
   </main>
 </body>
 </html>
