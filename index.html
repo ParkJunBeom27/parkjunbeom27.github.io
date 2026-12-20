@@ -12,7 +12,7 @@
       font-display: swap;
       size-adjust: 98.8%;
     }
-    body { max-width: 48rem; margin: 10vh auto; padding: 0 1.5rem; font-family: system-ui, sans-serif; }
+    body { margin: 0; font-family: system-ui, sans-serif; }
     header {
       position: fixed;
       inset: 0 0 auto;
@@ -39,35 +39,55 @@
     }
     nav strong { font-size: 15px; font-weight: 600; letter-spacing: -.035em; }
     nav svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    @media (max-height: 550px) { body { margin-top: 56px; } }
     .intro {
-      padding-top: 44px;
+      padding: calc(44px + clamp(60px, 13vh, 160px)) 20px 0;
       text-align: center;
       color: #1d1d1f;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Nav Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-      text-wrap: balance;
+    }
+    .intro .affiliation {
+      margin: 0 0 clamp(14px, 1.5vw, 20px);
+      color: #0071d5;
+      font-size: clamp(.9375rem, 1.6vw, 1.125rem);
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -.012em;
     }
     .intro h1 {
       margin: 0;
-      font-size: clamp(2rem, 11.5vw, 4.5rem);
-      font-weight: 600;
-      line-height: 1.06;
-      letter-spacing: -.045em;
+      font-size: min(8vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -.034em;
+      word-spacing: .025em;
     }
-    .intro .focus {
-      margin: 16px 0 0;
-      font-size: clamp(1.25rem, 3.6vw, 1.75rem);
-      font-weight: 500;
-      line-height: 1.2;
-      letter-spacing: -.025em;
+    .intro h1 span {
+      display: block;
+      width: fit-content;
+      margin-inline: auto;
     }
-    .intro .affiliation {
-      margin: 10px 0 0;
-      color: #6e6e73;
-      font-size: clamp(1rem, 2.5vw, 1.1875rem);
-      font-weight: 400;
-      line-height: 1.35;
-      letter-spacing: -.012em;
+    @supports (background-clip: text) or (-webkit-background-clip: text) {
+      .intro .focus {
+        background-image: linear-gradient(105deg, #0073e6, #008a9c 53%, #008647);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        padding-bottom: .2em;
+        margin-bottom: -.2em;
+      }
+    }
+    @media (max-width: 640px) {
+      .intro h1 { font-size: 14.8vw; }
+      .intro .focus { max-width: 5.7em; }
+      .intro .context {
+        margin-top: 14px;
+        font-size: 6.5vw;
+        font-weight: 700;
+        letter-spacing: -.03em;
+      }
+    }
+    @media (forced-colors: active) {
+      .intro .focus { background: none; color: CanvasText; }
     }
   </style>
 </head>
@@ -84,9 +104,6 @@
         <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
         <path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/>
       </svg>
-      <svg viewBox="0 0 24 24" role="img" aria-label="GitHub">
-        <path d="M9 22v-3c-4.5 1.4-4.5-2.4-6.5-3M15 22v-3.8c0-1.1-.3-1.8-.9-2.3 3.2-.4 6.6-1.6 6.6-7.1a5.5 5.5 0 0 0-1.5-3.9 5 5 0 0 0-.2-3.2s-1.2-.4-4.1 1.5a14 14 0 0 0-6 0C6 1.3 4.8 1.7 4.8 1.7a5 5 0 0 0-.2 3.2 5.5 5.5 0 0 0-1.5 3.9c0 5.5 3.4 6.7 6.7 7.1-.6.5-.8 1.2-.8 2.3V19"/>
-      </svg>
       <svg viewBox="0 0 24 24" role="img" aria-label="LinkedIn">
         <rect x="2" y="2" width="20" height="20" rx="3"/>
         <circle cx="7" cy="7" r="1.15" fill="currentColor" stroke="none"/>
@@ -95,9 +112,11 @@
     </nav>
   </header>
   <main class="intro">
-    <h1>Junbeom Park</h1>
-    <p class="focus">Prediction &amp; Planning for Autonomous Driving</p>
-    <p class="affiliation">M.S. Candidate at Yonsei University</p>
+    <p class="affiliation">M.S. Candidate · Yonsei University</p>
+    <h1>
+      <span class="focus">Prediction &amp;&nbsp;Planning</span>
+      <span class="context">for Autonomous Driving</span>
+    </h1>
   </main>
 </body>
 </html>
