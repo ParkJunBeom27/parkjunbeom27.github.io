@@ -162,7 +162,7 @@
     }
     /* Share the row in proportion to the video widths at equal height. */
     .film { margin: 0; min-width: 0; flex: calc(1280 / 720) 1 0%; }
-    .film + .film { flex-grow: calc(1448 / 404); }
+    .film + .film { flex-grow: calc(720 / 840); }
     .film video {
       display: block;
       width: 100%;
@@ -267,13 +267,13 @@
           </figcaption>
         </figure>
         <figure class="film">
-          <video src="./intersection-comparison.mp4" poster="./intersection-preview.jpg?v=2" width="1448" height="404"
+          <video src="./intersection-comparison.mp4?v=stacked" poster="./intersection-preview.jpg?v=stacked" width="720" height="840"
                  autoplay muted loop playsinline controls preload="metadata" aria-labelledby="planning-caption" aria-describedby="planning-detail"></video>
           <figcaption id="planning-caption">
             <strong>When is it safe to turn?</strong>
             <small>Planning evaluation · Bench2Drive in CARLA</small>
           </figcaption>
-          <p id="planning-detail" hidden>In this simulation, the original planner (left) makes contact with another car. The revised planner (right) brakes, waits for cross traffic, then completes the turn.</p>
+          <p id="planning-detail" hidden>In this simulation, the original planner (top) makes contact with another car. The revised planner (bottom) brakes, waits for cross traffic, then completes the turn.</p>
         </figure>
       </div>
     </section>
