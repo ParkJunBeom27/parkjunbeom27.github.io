@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460" width="600" height="460">
+  <defs><filter id="soft" x="-60%" y="-60%" width="240%" height="240%"><feGaussianBlur stdDeviation="8"/></filter><linearGradient id="road" x1="0" y1="0" x2=".75" y2="1"><stop offset="0.000" stop-color="#6657a2"/><stop offset="0.500" stop-color="#45347e"/><stop offset="1.000" stop-color="#2a205f"/></linearGradient><linearGradient id="wave" x1="0" y1="0" x2="0" y2="1"><stop offset="0.000" stop-color="#b8e8ff"/><stop offset="1.000" stop-color="#7373e9"/></linearGradient><linearGradient id="slatepaint" x1="0" y1="0" x2="1" y2="0"><stop offset="0.000" stop-color="#0c101a"/><stop offset="0.200" stop-color="#566276"/><stop offset="0.400" stop-color="#283349"/><stop offset="0.600" stop-color="#1a2437"/><stop offset="0.800" stop-color="#3e4d62"/><stop offset="1.000" stop-color="#141926"/></linearGradient><linearGradient id="slatehood" x1="0" y1="0" x2=".75" y2="1"><stop offset="0.000" stop-color="#657184"/><stop offset="0.500" stop-color="#242d40"/><stop offset="1.000" stop-color="#485269"/></linearGradient>
+    <g id="slate">
+      <rect x="-53" y="-102" width="113" height="222" rx="38" fill="#0a0c21" opacity=".48" filter="url(#soft)"/>
+      <path d="M-42-92Q-25-99 0-99T42-92L48 94Q0 114-48 94Z" fill="#0e121d" stroke="#172331" stroke-width="8"/>
+      <path d="M-48-87Q-46-109-22-111Q0-114 22-111Q46-109 48-87L51-49L49 72Q47 105 36 108Q0 115-36 108Q-47 105-49 72L-51-49Z" fill="url(#slatepaint)" stroke="#0e192d" stroke-width="1.2"/>
+      <path d="M-38-91L-21-105Q0-109 21-105L38-91L42-55Q0-69-42-55Z" fill="url(#slatehood)" stroke="#0e192d" stroke-width=".65"/>
+      <path d="M-44-39Q-43-58-34-58Q0-65 34-58Q43-58 44-39L43 60L34 89Q0 96-34 89L-43 60Z" fill="url(#glass)" stroke="#151822" stroke-width="2.6"/>
+      <path d="M-43-34L-17-60L9-60L-41-8ZM-37 59L22-12L39-4L-39 69Z" fill="#f4fbff" opacity=".12"/>
+      <path d="M-43-44L-33-11L-32 55L-42 75M43-44L33-11L32 55L42 75" fill="none" stroke="url(#slatepaint)" stroke-width="3"/>
+      <path d="M-33-18Q0-27 33-18L33 56Q0 53-33 56Z" fill="url(#slatepaint)" stroke="#0e192d" stroke-width="1"/>
+      <path d="M-24-18Q0-23 24-18L24 51Q0 49-24 51Z" fill="url(#slatehood)"/>
+      <path d="M-45-85L-38-100L-20-104L-39-94ZM45-85L38-100L20-104L39-94Z" fill="white" stroke="#87929b" stroke-width=".9"/>
+      <path d="M-42-30Q-62-32-60-18L-47-21ZM42-30Q62-32 60-18L47-21Z" fill="url(#slatepaint)" stroke="#273143" stroke-width=".8"/>
+      <path d="M-43 18H-32M43 18H32M-44 21H-32M44 21H32" stroke="#11151c" stroke-width="1.5"/>
+      <path d="M-45 87L-34 101Q0 106 34 101L45 87L39 103Q0 111-39 103Z" fill="#761825"/>
+      <path d="M-44 95L-34 103L-15 105M44 95L34 103L15 105" fill="none" stroke="#ff5063" stroke-width="3"/>
+      <path d="M-43 78L-46-45M43 78L46-45" stroke="white" opacity=".42" stroke-width="1.5"/>
+    </g><linearGradient id="pearlpaint" x1="0" y1="0" x2="1" y2="0"><stop offset="0.000" stop-color="#8f99a4"/><stop offset="0.167" stop-color="#e6e8ed"/><stop offset="0.333" stop-color="#ffffff"/><stop offset="0.500" stop-color="#f1f2f5"/><stop offset="0.667" stop-color="#ffffff"/><stop offset="0.833" stop-color="#c6cdd6"/><stop offset="1.000" stop-color="#818d9c"/></linearGradient><linearGradient id="pearlhood" x1="0" y1="0" x2=".75" y2="1"><stop offset="0.000" stop-color="#ffffff"/><stop offset="0.500" stop-color="#e7ebf1"/><stop offset="1.000" stop-color="#ffffff"/></linearGradient>
+    <g id="pearl">
+      <rect x="-53" y="-102" width="113" height="222" rx="38" fill="#0a0c21" opacity=".48" filter="url(#soft)"/>
+      <path d="M-42-92Q-25-99 0-99T42-92L48 94Q0 114-48 94Z" fill="#0e121d" stroke="#172331" stroke-width="8"/>
+      <path d="M-48-87Q-46-109-22-111Q0-114 22-111Q46-109 48-87L51-49L49 72Q47 105 36 108Q0 115-36 108Q-47 105-49 72L-51-49Z" fill="url(#pearlpaint)" stroke="#a0a8b5" stroke-width="1.2"/>
+      <path d="M-38-91L-21-105Q0-109 21-105L38-91L42-55Q0-69-42-55Z" fill="url(#pearlhood)" stroke="#a0a8b5" stroke-width=".65"/>
+      <path d="M-44-39Q-43-58-34-58Q0-65 34-58Q43-58 44-39L43 60L34 89Q0 96-34 89L-43 60Z" fill="url(#glass)" stroke="#151822" stroke-width="2.6"/>
+      <path d="M-43-34L-17-60L9-60L-41-8ZM-37 59L22-12L39-4L-39 69Z" fill="#f4fbff" opacity=".12"/>
+      <path d="M-43-44L-33-11L-32 55L-42 75M43-44L33-11L32 55L42 75" fill="none" stroke="url(#pearlpaint)" stroke-width="3"/>
+      <path d="M-33-18Q0-27 33-18L33 56Q0 53-33 56Z" fill="url(#pearlpaint)" stroke="#a0a8b5" stroke-width="1"/>
+      <path d="M-24-18Q0-23 24-18L24 51Q0 49-24 51Z" fill="url(#pearlhood)"/>
+      <path d="M-45-85L-38-100L-20-104L-39-94ZM45-85L38-100L20-104L39-94Z" fill="white" stroke="#87929b" stroke-width=".9"/>
+      <path d="M-42-30Q-62-32-60-18L-47-21ZM42-30Q62-32 60-18L47-21Z" fill="url(#pearlpaint)" stroke="#273143" stroke-width=".8"/>
+      <path d="M-43 18H-32M43 18H32M-44 21H-32M44 21H32" stroke="#11151c" stroke-width="1.5"/>
+      <path d="M-45 87L-34 101Q0 106 34 101L45 87L39 103Q0 111-39 103Z" fill="#761825"/>
+      <path d="M-44 95L-34 103L-15 105M44 95L34 103L15 105" fill="none" stroke="#ff5063" stroke-width="3"/>
+      <path d="M-43 78L-46-45M43 78L46-45" stroke="white" opacity=".42" stroke-width="1.5"/>
+    </g><linearGradient id="glass" x1="0" y1="0" x2=".75" y2="1"><stop offset="0.000" stop-color="#0a101d"/><stop offset="0.200" stop-color="#273243"/><stop offset="0.400" stop-color="#5d7182"/><stop offset="0.600" stop-color="#23303f"/><stop offset="0.800" stop-color="#0e1421"/><stop offset="1.000" stop-color="#293749"/></linearGradient></defs>
+  <path fill="#a18ed9" d="M0 0H600V460H0Z"/><g transform="rotate(34 300 250)"><rect x="77" y="-190" width="446" height="916" fill="url(#road)"/><path d="M92-185V700M507-185V700" fill="none" stroke="#ede9ff" stroke-width="4" /><path d="M175-185V700M425-185V700" fill="none" stroke="#f2e8ff" stroke-width="5" stroke-dasharray="36 36" opacity=".7"/><use href="#slate" transform="translate(300 74) rotate(0) scale(0.74)"/><path d="M300 368L140 220Q300 107 460 220Z" fill="url(#wave)" opacity=".65"/><path d="M140 220Q300 107 460 220" fill="none" stroke="#e3faff" stroke-width="7" stroke-linecap="round" opacity="0.95"/><path d="M164 245Q300 149 436 245" fill="none" stroke="#e3faff" stroke-width="7" stroke-linecap="round" opacity="0.85"/><path d="M188 270Q300 191 412 270" fill="none" stroke="#e3faff" stroke-width="7" stroke-linecap="round" opacity="0.75"/><path d="M212 295Q300 233 388 295" fill="none" stroke="#e3faff" stroke-width="7" stroke-linecap="round" opacity="0.6499999999999999"/><use href="#pearl" transform="translate(300 462) rotate(0) scale(1.29)"/></g>
+</svg>

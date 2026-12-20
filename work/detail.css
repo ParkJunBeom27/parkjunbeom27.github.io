@@ -1,0 +1,25 @@
+@font-face {
+  font-family: "Nav Inter";
+  src: url("../inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  size-adjust: 98.8%;
+}
+body {
+  margin: 0;
+  background: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Nav Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #1d1d1f;
+}
+main {
+  padding: clamp(72px, 14vh, 160px) 20px;
+  text-align: center;
+}
+h1 {
+  font-size: clamp(2.125rem, 6vw, 5rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  font-weight: 750;
+  margin: 0;
+  text-wrap: balance;
+}
