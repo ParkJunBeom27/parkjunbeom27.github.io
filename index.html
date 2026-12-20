@@ -48,7 +48,6 @@
     }
     nav a:hover { color: #000; }
     nav a:focus-visible { outline: 2px solid #0071e3; outline-offset: -2px; }
-    nav svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .intro {
       box-sizing: border-box;
       min-height: 100vh;
@@ -102,57 +101,117 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Nav Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
     .about-inner {
-      width: min(100%, 980px);
+      width: min(100%, 1160px);
+      min-width: 0;
       margin-inline: auto;
     }
-    #about :is(h2, h3, p) { margin: 0; }
+    #about :is(h2, h3, h4, p) { margin: 0; }
     #about h2 {
-      color: #626268;
-      font-size: clamp(1.0625rem, 1.8vw, 1.3125rem);
-      font-weight: 600;
-      letter-spacing: -.02em;
-    }
-    #about .question {
-      margin-top: 14px;
-      font-size: clamp(2rem, 5vw, 3.375rem);
-      font-weight: 700;
-      letter-spacing: -.044em;
-      line-height: 1.09;
-      text-wrap: balance;
+      text-align: center;
+      font-size: clamp(2.75rem, 5.2vw, 4.25rem);
+      font-weight: 760;
+      line-height: 1.08;
+      letter-spacing: -.045em;
     }
     .about-columns {
       display: grid;
-      grid-template-columns: 1.52fr 1fr;
-      gap: clamp(36px, 6vw, 76px);
-      margin-top: clamp(30px, 3.8vw, 48px);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(20px, 2.4vw, 36px);
+      margin-top: clamp(32px, 4.5vw, 64px);
     }
-    .bio {
-      color: #454549;
-      font-size: clamp(1.0625rem, 1.85vw, 1.25rem);
-      line-height: 1.48;
-      letter-spacing: -.016em;
-      text-wrap: pretty;
+    .about-card {
+      padding: clamp(28px, 3.55vw, 48px);
+      border-radius: clamp(20px, 2vw, 26px);
+      background: #fff;
+      box-shadow: 0 2px 12px rgb(0 0 0 / 3%);
     }
-    .bio strong { color: #1d1d1f; font-weight: 600; }
-    #about .bio p + p { margin-top: .95em; }
+    #about .about-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: clamp(26px, 2.6vw, 36px);
+      color: #0066c5;
+      text-transform: uppercase;
+      font-size: .875rem;
+      font-weight: 680;
+      letter-spacing: .12em;
+    }
+    .about-card svg { flex: none; width: 21px; height: 21px; }
     .education > div {
-      padding-top: 14px;
-      border-top: 1px solid #ceced2;
+      border-left: 2px solid #e1e5ea;
+      padding-left: clamp(16px, 1.6vw, 24px);
     }
-    .education > div + div { margin-top: 24px; }
-    #about .education h3 {
-      margin-bottom: 6px;
-      font-size: 1.25rem;
-      font-weight: 600;
+    .education > div + div { margin-top: 28px; }
+    .education .dates {
+      color: #0066c5;
+      font-size: .9375rem;
+      line-height: 1.35;
+      font-weight: 580;
+    }
+    #about .education h4 {
+      margin: 8px 0 5px;
+      font-size: clamp(1.25rem, 1.85vw, 1.4375rem);
+      font-weight: 650;
       letter-spacing: -.025em;
     }
     .education p {
-      font-size: 1rem;
-      line-height: 1.55;
       color: #626268;
+      font-size: clamp(1rem, 1.25vw, 1.0625rem);
+      line-height: 1.5;
       letter-spacing: -.012em;
       text-wrap: pretty;
     }
+    .philosophy .question {
+      font-size: clamp(1.625rem, 2.45vw, 2.125rem);
+      font-weight: 680;
+      line-height: 1.15;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+    #about .philosophy p + p {
+      margin-top: 1em;
+      color: #515156;
+      font-size: clamp(1.0625rem, 1.45vw, 1.1875rem);
+      line-height: 1.5;
+      letter-spacing: -.012em;
+      text-wrap: pretty;
+    }
+    #contact {
+      padding: clamp(64px, 8vw, 112px) 20px;
+      scroll-margin-top: 44px;
+      background: #fff;
+      text-align: center;
+      color: #1d1d1f;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Nav Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    #contact h2 {
+      margin: 0;
+      font-size: clamp(2.25rem, 4vw, 3.5rem);
+      font-weight: 750;
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+    #contact address {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 36px;
+      margin-top: 24px;
+      font-style: normal;
+    }
+    #contact a {
+      display: inline-flex;
+      gap: 9px;
+      align-items: center;
+      min-height: 44px;
+      font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+      letter-spacing: -.015em;
+      color: #0066c5;
+      text-decoration: none;
+    }
+    #contact a:hover { text-decoration: underline; text-underline-offset: .16em; }
+    #contact a:focus-visible { outline: 2px solid #0071e3; outline-offset: 4px; }
+    #contact svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
     .films {
       display: flex;
       gap: clamp(16px, 1.35vw, 32px);
@@ -178,7 +237,7 @@
     .film a { color: inherit; text-underline-offset: .16em; }
     .film a:hover { color: #0066cc; }
     @media (max-width: 780px) {
-      .about-columns { grid-template-columns: 1fr; gap: 36px; }
+      .about-columns { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 640px) {
       .films { display: grid; grid-template-columns: 100%; gap: 32px; }
@@ -238,15 +297,7 @@
       <span>Projects</span>
       <span>Publications</span>
       <span>Awards</span>
-      <svg viewBox="0 0 24 24" role="img" aria-label="Email">
-        <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
-        <path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/>
-      </svg>
-      <svg viewBox="0 0 24 24" role="img" aria-label="LinkedIn">
-        <rect x="2" y="2" width="20" height="20" rx="3"/>
-        <circle cx="7" cy="7" r="1.15" fill="currentColor" stroke="none"/>
-        <path d="M7 10.5V17m4.5 0v-6.5m0 3a3 3 0 0 1 6 0V17" stroke-width="2"/>
-      </svg>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
   <main>
@@ -259,7 +310,7 @@
       <p class="description">Researching multi-agent trajectory prediction, VLA-based planning evaluation, and vehicle motion control for autonomous driving.</p>
       <div class="films" role="group" aria-label="Driving and research videos">
         <figure class="film">
-          <video src="./aim-race.mp4?v=43" poster="./aim-race.jpg" width="1280" height="720"
+          <video src="./aim-race.mp4?v=42-cuts" poster="./aim-race.jpg" width="1280" height="720"
                  autoplay muted loop playsinline controls preload="metadata" aria-labelledby="race-caption"></video>
           <figcaption id="race-caption">
             <strong>Autonomous racing in the rain</strong>
@@ -280,29 +331,63 @@
     <section id="about" aria-labelledby="about-heading">
       <div class="about-inner">
         <h2 id="about-heading">About</h2>
-        <p class="question">How can autonomous vehicles make safe decisions in an uncertain world?</p>
         <div class="about-columns">
-          <div class="bio">
-            <p><strong>I’m Junbeom Park.</strong> On Inha University’s A.I.M team, I developed a steering algorithm that used lane markings to keep our car on course when satellite positioning became unreliable.</p>
-            <p>At Yonsei, I study how predictions can guide safer decisions. My goal is to evaluate a planned maneuver against several ways traffic could unfold, so the car can act safely even when its most likely prediction is wrong.</p>
-          </div>
-          <div class="education" role="group" aria-label="Education and experience">
+          <section class="about-card education" aria-labelledby="education-heading">
+            <h3 id="education-heading">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 3 0 8.5 12 14l9-4.13V17h2V8.04L12 3ZM5 12.1V17c2.8 4 11.2 4 14 0v-4.9L12 15.3Z"/>
+              </svg>
+              Education
+            </h3>
             <div>
-              <h3>Yonsei University</h3>
+              <p class="dates"><time datetime="2025-03">Mar 2025</time> – Present</p>
+              <h4>Yonsei University</h4>
               <p>M.S. Candidate in Integrated Technology</p>
               <p>Seamless Trans-X Lab</p>
             </div>
             <div>
-              <h3>Inha University</h3>
+              <p class="dates"><time datetime="2019-03">Mar 2019</time> – <time datetime="2025-02">Feb 2025</time></p>
+              <h4>Inha University</h4>
               <p>B.S. in Mechanical Engineering</p>
               <p>Minor in Future Automotive Engineering</p>
-              <p>Planning &amp; Control Lead, A.I.M</p>
             </div>
-          </div>
+          </section>
+          <section class="about-card philosophy" aria-labelledby="philosophy-heading">
+            <h3 id="philosophy-heading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5"/>
+                <path d="m16.5 7.5-3 6-6 3 3-6Z" fill="currentColor"/>
+              </svg>
+              Research Philosophy
+            </h3>
+            <p class="question">How can a car plan safely when its predictions are wrong?</p>
+            <p>A useful prediction helps a car decide whether to turn or wait at an intersection.</p>
+            <p>My goal is to build planners that consider several possible futures and keep a safe option open.</p>
+          </section>
         </div>
       </div>
     </section>
   </main>
+  <footer id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact</h2>
+    <address>
+      <a href="mailto:bumy0627@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
+          <path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/>
+        </svg>
+        bumy0627@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/%EC%A4%80%EB%B2%94-%EB%B0%95-a98364391/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="3"/>
+          <circle cx="7" cy="7" r="1.15" fill="currentColor" stroke="none"/>
+          <path d="M7 10.5V17m4.5 0v-6.5m0 3a3 3 0 0 1 6 0V17" stroke-width="2"/>
+        </svg>
+        LinkedIn
+      </a>
+    </address>
+  </footer>
   <div id="cursor-glow" aria-hidden="true"></div>
   <script>
     (() => {
