@@ -78,11 +78,31 @@
     }
     @supports (background-clip: text) or (-webkit-background-clip: text) {
       .intro .accent {
-        background-image: linear-gradient(90deg, #006ce6, #8439e7);
+        /* The middle half matches the original gradient at rest. */
+        background-image: linear-gradient(90deg, #006ce6 25%, #8439e7 75%);
+        background-size: 200% 100%;
+        background-position: 50% 50%;
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
       }
+    }
+    #cursor-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      width: min(500px, 72vw);
+      aspect-ratio: 1;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(ellipse 42% 45% at 42% 49%, rgba(0, 108, 230, .068), transparent 100%),
+        radial-gradient(ellipse 39% 43% at 60% 53%, rgba(132, 57, 231, .055), transparent 100%);
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      #cursor-glow { transition: opacity .26s ease; }
+      .intro .accent { transition: background-position .26s ease-out; }
     }
     @media (max-width: 640px) {
       .intro h1 { font-size: 14vw; }
@@ -127,5 +147,56 @@
     </h1>
     <p class="description">Researching multi-agent trajectory prediction, VLA-based planning evaluation, and vehicle motion control for autonomous driving.</p>
   </main>
+  <div id="cursor-glow" aria-hidden="true"></div>
+  <script>
+    (() => {
+      const enabled = matchMedia('screen and (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
+      const glow = document.getElementById('cursor-glow');
+      const accent = document.querySelector('.intro .accent');
+      const header = document.querySelector('header');
+      let x, y, targetX, targetY, lastTime;
+      let frame = 0;
+
+      function follow(time) {
+        const ease = 1 - Math.exp(-Math.max(0, time - lastTime) / 70);
+        lastTime = time;
+        x += (targetX - x) * ease;
+        y += (targetY - y) * ease;
+        glow.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+        frame = Math.hypot(targetX - x, targetY - y) > .5 ? requestAnimationFrame(follow) : 0;
+      }
+
+      function reset() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        x = y = undefined;
+        glow.style.opacity = '0';
+        accent.style.removeProperty('background-position');
+      }
+
+      document.addEventListener('pointermove', event => {
+        if (!enabled.matches || event.pointerType !== 'mouse' || event.buttons || header.contains(event.target)) {
+          if (x !== undefined) reset();
+          return;
+        }
+        targetX = event.clientX;
+        targetY = event.clientY;
+        if (x === undefined) {
+          x = targetX;
+          y = targetY;
+          glow.style.opacity = '1';
+        }
+        accent.style.backgroundPosition = `${10 + 80 * targetX / innerWidth}% 50%`;
+        if (!frame) {
+          lastTime = performance.now();
+          frame = requestAnimationFrame(follow);
+        }
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', reset);
+      window.addEventListener('blur', reset);
+      enabled.addEventListener('change', reset);
+    })();
+  </script>
 </body>
 </html>
