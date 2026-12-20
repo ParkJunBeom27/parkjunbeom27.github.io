@@ -47,7 +47,7 @@
     }
     .intro .affiliation {
       margin: 0 0 clamp(14px, 1.5vw, 20px);
-      color: #0071d5;
+      color: #6e6e73;
       font-size: clamp(.9375rem, 1.6vw, 1.125rem);
       font-weight: 600;
       line-height: 1.35;
@@ -55,13 +55,14 @@
     }
     .intro h1 {
       margin: 0;
+      color: #000;
       font-size: min(8vw, 5.5rem);
       font-weight: 900;
       line-height: 1.05;
       letter-spacing: -.034em;
       word-spacing: .025em;
     }
-    .intro h1 span {
+    .intro h1 > span {
       display: block;
       width: fit-content;
       margin-inline: auto;
@@ -76,13 +77,11 @@
       text-wrap: balance;
     }
     @supports (background-clip: text) or (-webkit-background-clip: text) {
-      .intro .focus {
-        background-image: linear-gradient(105deg, #0073e6, #008a9c 53%, #008647);
+      .intro .accent {
+        background-image: linear-gradient(90deg, #006ce6, #8439e7);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
-        padding-bottom: .2em;
-        margin-bottom: -.2em;
       }
     }
     @media (max-width: 640px) {
@@ -96,7 +95,7 @@
       }
     }
     @media (forced-colors: active) {
-      .intro .focus { background: none; color: CanvasText; }
+      .intro .accent { background: none; color: CanvasText; }
     }
   </style>
 </head>
@@ -123,7 +122,7 @@
   <main class="intro">
     <p class="affiliation">M.S. Candidate · Yonsei University</p>
     <h1>
-      <span class="focus">Enabling Safe Motion</span>
+      <span class="focus">Enabling <span class="accent">Safe Motion</span></span>
       <span class="context">in Dynamic Traffic</span>
     </h1>
     <p class="description">Researching multi-agent trajectory prediction, VLA-based planning evaluation, and vehicle motion control for autonomous driving.</p>
